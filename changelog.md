@@ -4,6 +4,8 @@ Lightweight human-readable summary of meaningful repository changes.
 
 ## Unreleased
 
+## v1.2.0 (2026-12-21)
+
 - Distribute ADR Observatory independently. The public toolkit retains the skill, CLI, search engine, metadata fixtures and user guide.
 
 - Bundle the bookmark logo with standalone skills and plugin listings.
