@@ -40,3 +40,13 @@ docs/superpowers/plans/
 # Cross-process mutex file created by core/atomic_io.py's directory lock
 # during create/exception/supersede -- a runtime artifact, not source.
 .adr-toolkit.lock
+
+# Desktop source, builds and design material belong in the private repository.
+/apps/observatory/
+/docs/reports/observatory-system/
+/docs/design-system/adr-observatory/
+/docs/images/observatory-*
+/docs/images/demo-*
+/docs/google-research-reconciliation.md
+/docs/observatory-review.md
+.venv-observatory/

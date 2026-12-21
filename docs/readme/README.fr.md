@@ -1,19 +1,14 @@
-# ADR Toolkit
-
 <p align="center">
-
-[English](../../README.md) &nbsp;&nbsp;
-[한국어](README.ko.md) &nbsp;&nbsp;
-[日本語](README.ja.md) &nbsp;&nbsp;
-[简体中文](README.zh.md) &nbsp;&nbsp;
-[Français](README.fr.md) &nbsp;&nbsp;
-[Español](README.es.md) &nbsp;&nbsp;
-[Deutsch](README.de.md)
-
+  <img src="../../skills/adr-toolkit/assets/bookmark.png" width="112" height="112" alt="" />
 </p>
+<h1 align="center">ADR Toolkit</h1>
+<p align="center"><strong>Consignez vos décisions en Markdown et retrouvez leurs raisons et les documents associés.</strong></p>
+<p align="center"><a href="#premiers-pas">Premiers pas</a> &nbsp; · &nbsp; <a href="#installer-electron">Installer Electron</a> &nbsp; · &nbsp; <a href="#guide-de-l’interface">Guide de l’interface</a> &nbsp; · &nbsp; <a href="#installation">Installer le skill</a></p>
+
+<p align="center"><a href="../../README.md">English</a> &nbsp; · &nbsp; <a href="README.ko.md">한국어</a> &nbsp; · &nbsp; <a href="README.ja.md">日本語</a> &nbsp; · &nbsp; <a href="README.zh.md">简体中文</a> &nbsp; · &nbsp; <a href="README.fr.md">Français</a> &nbsp; · &nbsp; <a href="README.es.md">Español</a> &nbsp; · &nbsp; <a href="README.de.md">Deutsch</a></p>
 
 <p align="center">
-  <a href="https://github.com/SHcommit/ADR-toolkit/releases/tag/v1.1.2"><img src="https://img.shields.io/badge/release-v1.1.2-0b8fd3?style=flat" alt="Release: v1.1.2" /></a>
+  <a href="https://github.com/adr-toolkit/ADR-toolkit/releases/tag/v1.2.0"><img src="https://img.shields.io/badge/release-v1.2.0-0b8fd3?style=flat" alt="Release: v1.2.0" /></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-3776ab?style=flat" alt="Python: 3.10+" />
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-55aa00?style=flat" alt="License: MIT" /></a>
   <img src="https://img.shields.io/badge/ADR_locales-8-7a2cb8?style=flat" alt="ADR locales: 8" />
@@ -72,6 +67,38 @@ Recherchez `original charge ID` pour ouvrir la page 2 du rapport. Trois demandes
 
 </details>
 
+## Premiers pas
+
+Ouvrez [docs/decisions](../decisions/) et recherchez [ADR-0001](../decisions/0001-record-architecture-decisions.md). La lecture est possible sans compte IA ni skill.
+
+Demandez à l’agent de repérer le dossier des ADR et de présenter les fichiers avant toute initialisation. Demandez un brouillon expliquant le délai exponentiel entre les tentatives de paiement, les alternatives, leurs inconvénients et les ADR liés. Vérifiez le thème `retries` et le module `payments`. Approuvez le texte, examinez le diff Git et vérifiez les règles en vigueur.
+
+## Installer Electron
+
+[Téléchargez ADR Observatory pour macOS ou Windows](https://github.com/adr-toolkit/adr-observatory-downloads/releases). Aucun skill, compte IA, Node.js ou Python requis. Vérifiez le fichier, installez l’application puis choisissez **Open project**.
+
+## Guide de l’interface
+
+**Settings → Language** · L’interface existe en anglais et en coréen. Cliquez sur **?** pour revoir la visite guidée.
+
+|Vue|Utilisation|
+|---|---|
+| **Open project** | Détectez le dossier des ADR du projet ou indexez un dossier précis. Un fichier isolé s’ouvre en aperçu. |
+| **Home · Activity** | Filtrez par statut. Les décisions acceptées depuis 365 jours sont proposées à la révision. Choisissez 12 mois, 30 jours ou le jour de la semaine. Cliquez sur une barre pour consulter les dates de décision ou les modifications Git locales. |
+| **Decision map** | Les thèmes utilisent `tags`, les modules utilisent `module` ou le dossier. Les liens représentent les références explicites. Ouvrez un groupe et revenez avec Échap. |
+| **Search · Document** | Recherchez un identifiant ou du texte, puis filtrez par statut et dossier. Accédez au paragraphe ou à la page PDF. Les scans sans texte ne sont pas interrogeables. Modifier ou déplacer un fichier Markdown change l’original. Les PDF sont en lecture seule. |
+| **Local diagnostics** | Sous la carte figurent la durée d’indexation, la file, les erreurs et la latence après la première recherche. L’index local contient le texte. Actualisez après un changement de branche. Si l’indexation échoue après l’enregistrement, relancez uniquement l’indexation. |
+
+Priorité des dossiers — `--dir` → `ADR_DIR` → `.adr-toolkit.json` (`adr_dir`) → `docs/decisions`.
+
+La recherche exige les deux critères. Les ADR associés en satisfont au moins un. Vérifiez le chemin, les métadonnées et les références dans l’aperçu.
+
+```sh
+python skills/adr-toolkit/scripts/adr.py search --module payments --keyword retry
+python skills/adr-toolkit/scripts/adr.py related --module payments --keyword retry
+python skills/adr-toolkit/scripts/adr.py create --input draft.json --dry-run
+```
+
 ## Fonctionnalites
 
 | Operation | Description |
@@ -99,7 +126,7 @@ de l'adapter correspondant.
 Sans AI harness, l'interface interactive CLI reste disponible.
 
 ```bash
-python skills/adr-toolkit/scripts/adr.py create --interactive --dir docs/decisions --json
+python skills/adr-toolkit/scripts/adr.py create --interactive --json
 ```
 
 ## Langue et configuration du depot

@@ -1,19 +1,14 @@
-# ADR Toolkit
-
 <p align="center">
-
-[English](../../README.md) &nbsp;&nbsp;
-[한국어](README.ko.md) &nbsp;&nbsp;
-[日本語](README.ja.md) &nbsp;&nbsp;
-[简体中文](README.zh.md) &nbsp;&nbsp;
-[Français](README.fr.md) &nbsp;&nbsp;
-[Español](README.es.md) &nbsp;&nbsp;
-[Deutsch](README.de.md)
-
+  <img src="../../skills/adr-toolkit/assets/bookmark.png" width="112" height="112" alt="" />
 </p>
+<h1 align="center">ADR Toolkit</h1>
+<p align="center"><strong>Registra decisiones en Markdown y encuentra sus motivos y documentos relacionados.</strong></p>
+<p align="center"><a href="#primeros-pasos">Primeros pasos</a> &nbsp; · &nbsp; <a href="#instalar-electron">Instalar Electron</a> &nbsp; · &nbsp; <a href="#guía-de-la-interfaz">Guía de la interfaz</a> &nbsp; · &nbsp; <a href="#instalacion">Instalar la habilidad</a></p>
+
+<p align="center"><a href="../../README.md">English</a> &nbsp; · &nbsp; <a href="README.ko.md">한국어</a> &nbsp; · &nbsp; <a href="README.ja.md">日本語</a> &nbsp; · &nbsp; <a href="README.zh.md">简体中文</a> &nbsp; · &nbsp; <a href="README.fr.md">Français</a> &nbsp; · &nbsp; <a href="README.es.md">Español</a> &nbsp; · &nbsp; <a href="README.de.md">Deutsch</a></p>
 
 <p align="center">
-  <a href="https://github.com/SHcommit/ADR-toolkit/releases/tag/v1.1.2"><img src="https://img.shields.io/badge/release-v1.1.2-0b8fd3?style=flat" alt="Release: v1.1.2" /></a>
+  <a href="https://github.com/adr-toolkit/ADR-toolkit/releases/tag/v1.2.0"><img src="https://img.shields.io/badge/release-v1.2.0-0b8fd3?style=flat" alt="Release: v1.2.0" /></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-3776ab?style=flat" alt="Python: 3.10+" />
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-55aa00?style=flat" alt="License: MIT" /></a>
   <img src="https://img.shields.io/badge/ADR_locales-8-7a2cb8?style=flat" alt="ADR locales: 8" />
@@ -72,6 +67,38 @@ Busca `original charge ID` para abrir la página 2 del informe. Tres solicitudes
 
 </details>
 
+## Primeros pasos
+
+Abre [docs/decisions](../decisions/) y busca [ADR-0001](../decisions/0001-record-architecture-decisions.md). Para leer no necesitas una cuenta de IA ni instalar la habilidad.
+
+Pide al agente que localice la carpeta de ADR y muestre los archivos antes de inicializarla. Solicita un borrador sobre la espera exponencial entre reintentos de pago, con alternativas, costes y ADR relacionados. Confirma el tema `retries` y el módulo `payments`. Aprueba el borrador, revisa el diff de Git y comprueba las reglas vigentes.
+
+## Instalar Electron
+
+[Descarga ADR Observatory para macOS o Windows](https://github.com/adr-toolkit/adr-observatory-downloads/releases). No necesitas la habilidad, una cuenta de IA, Node.js ni Python. Verifica el archivo, instala la aplicación y elige **Open project**.
+
+## Guía de la interfaz
+
+**Settings → Language** · La interfaz está en inglés y coreano. Pulsa **?** para repetir la introducción.
+
+|Sección|Uso|
+|---|---|
+| **Open project** | Detecta la carpeta de ADR del proyecto o indexa una carpeta concreta. Un archivo suelto solo se abre en vista previa. |
+| **Home · Activity** | Filtra por estado. Las decisiones aceptadas hace 365 días se marcan para revisión. Elige 12 meses, 30 días o día de la semana. Pulsa una barra para ver fechas de decisión o cambios locales de Git. |
+| **Decision map** | Los temas usan `tags`, los módulos usan `module` o la carpeta y los enlaces son referencias explícitas. Abre un grupo y vuelve con Esc. |
+| **Search · Document** | Busca por ID o texto y filtra por estado y carpeta. Salta al párrafo o a la página del PDF. Los escaneos sin texto no se pueden buscar. Editar o mover modifica el Markdown original. Los PDF son de solo lectura. |
+| **Local diagnostics** | Debajo del mapa verás tiempo de indexación, cola, fallos y latencia tras la primera búsqueda. El índice local guarda el texto. Actualiza al cambiar de rama. Si falla la indexación después de guardar, repite solo la indexación. |
+
+Orden de prioridad de carpetas — `--dir` → `ADR_DIR` → `.adr-toolkit.json` (`adr_dir`) → `docs/decisions`.
+
+La búsqueda exige ambos criterios. Los documentos relacionados cumplen al menos uno. Revisa ruta, metadatos y referencias en la vista previa.
+
+```sh
+python skills/adr-toolkit/scripts/adr.py search --module payments --keyword retry
+python skills/adr-toolkit/scripts/adr.py related --module payments --keyword retry
+python skills/adr-toolkit/scripts/adr.py create --input draft.json --dry-run
+```
+
 ## Funciones
 
 | Operation | Descripcion |
@@ -99,7 +126,7 @@ correspondiente.
 Sin AI harness tambien puedes usar la CLI interactiva.
 
 ```bash
-python skills/adr-toolkit/scripts/adr.py create --interactive --dir docs/decisions --json
+python skills/adr-toolkit/scripts/adr.py create --interactive --json
 ```
 
 ## Idioma y configuracion del repositorio
